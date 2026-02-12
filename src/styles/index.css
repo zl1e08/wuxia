@@ -1,0 +1,419 @@
+:root {
+  --ink-black: #1a1a1a;
+  --ink-gray: #3d3d3d;
+  --paper-cream: #f5f0e6;
+  --paper-dark: #e8e0d0;
+  --accent-red: #8b2323;
+  --accent-gold: #c9a227;
+  --jade-green: #2d5a4a;
+  --sky-blue: #4a6fa5;
+  --health-red: #c44536;
+  --qi-blue: #3a7ca5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--paper-cream);
+  color: var(--ink-black);
+  min-height: 100vh;
+}
+
+.game-container {
+  min-height: 100vh;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(45, 90, 74, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 35, 35, 0.05) 0%, transparent 50%);
+}
+
+.game-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2.5rem;
+  text-align: center;
+  padding: 1rem;
+  color: var(--ink-black);
+  border-bottom: 2px solid var(--ink-gray);
+  background: linear-gradient(to bottom, var(--paper-cream), var(--paper-dark));
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--paper-cream);
+  border: 2px solid var(--ink-gray);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--ink-gray);
+}
+
+.panel-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.4rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--ink-gray);
+  background: var(--paper-dark);
+}
+
+.panel-content { padding: 1rem; }
+
+/* 角色面板 */
+.character-avatar {
+  width: 70px;
+  height: 70px;
+  border: 2px solid var(--ink-gray);
+  border-radius: 50%;
+  margin: 0 auto 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--paper-dark);
+}
+
+.character-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.character-level {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  margin-bottom: 1rem;
+}
+
+.stat-bar { margin-bottom: 0.6rem; }
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 0.2rem;
+}
+
+.stat-track {
+  height: 10px;
+  background: var(--paper-dark);
+  border: 1px solid var(--ink-gray);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.stat-fill.health { background: linear-gradient(to right, var(--health-red), #e05545); }
+.stat-fill.qi { background: linear-gradient(to right, var(--qi-blue), #5a9cc5); }
+.stat-fill.exp { background: linear-gradient(to right, var(--accent-gold), #d9b237); }
+
+.attributes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--ink-gray);
+}
+
+.attribute {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.4rem;
+  background: var(--paper-dark);
+  border-radius: 2px;
+}
+
+.attribute-value { font-weight: 600; color: var(--jade-green); }
+
+/* 队伍面板 */
+.party-member {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem;
+  background: var(--paper-dark);
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--jade-green);
+}
+
+.party-member-icon {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-cream);
+  border-radius: 50%;
+  border: 1px solid var(--ink-gray);
+}
+
+.party-member-info { flex: 1; }
+.party-member-name { font-weight: 600; font-size: 0.9rem; }
+.party-member-hp { font-size: 0.75rem; color: var(--ink-gray); }
+
+/* 中央区域 */
+.center-panel { min-height: 500px; }
+
+/* 大地图 */
+.world-map {
+  position: relative;
+  height: 300px;
+  background: linear-gradient(135deg, var(--paper-cream) 0%, var(--paper-dark) 100%);
+  border-bottom: 2px dashed var(--ink-gray);
+  overflow: visible;
+}
+
+.map-location {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  z-index: 10;
+}
+
+.map-location:hover { transform: scale(1.1); z-index: 20; }
+
+.location-icon {
+  width: 55px;
+  height: 55px;
+  border: 3px solid var(--ink-gray);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: var(--paper-cream);
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+
+.location-icon.current {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 12px var(--accent-gold);
+}
+
+.location-icon.locked { opacity: 0.5; filter: grayscale(1); }
+
+.location-name {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  background: var(--paper-cream);
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--ink-gray);
+}
+
+/* 地点详情 */
+.location-detail { text-align: center; padding: 2rem; }
+.location-detail-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.location-detail h2 { font-family: 'Ma Shan Zheng', cursive; font-size: 1.8rem; margin-bottom: 0.5rem; }
+.location-detail p { color: var(--ink-gray); margin-bottom: 1.5rem; line-height: 1.6; font-size: 0.95rem; }
+
+.location-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 180px;
+  margin: 0 auto;
+}
+
+/* 战斗网格 */
+.battle-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--ink-gray);
+  padding: 3px;
+  border-radius: 4px;
+}
+
+.grid-cell {
+  aspect-ratio: 1;
+  background: var(--paper-cream);
+  border: 1px solid var(--ink-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.grid-cell:hover { background: var(--paper-dark); }
+.grid-cell.move-range { background: rgba(74, 111, 165, 0.25); border-color: var(--sky-blue); }
+.grid-cell.attack-range { background: rgba(139, 35, 35, 0.25); border-color: var(--accent-red); }
+.grid-cell.skill-range { background: rgba(45, 90, 74, 0.25); border-color: var(--jade-green); }
+.grid-cell.selected { background: rgba(201, 162, 39, 0.3); border-color: var(--accent-gold); }
+
+.unit {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.unit-health {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.unit-health-fill {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.unit.ally .unit-health-fill { background: var(--jade-green); }
+.unit.enemy .unit-health-fill { background: var(--accent-red); }
+
+.battle-info {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: var(--paper-dark);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.turn-indicator {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-buttons {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.8rem;
+}
+
+/* 按钮 */
+.btn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--ink-gray);
+  background: var(--paper-cream);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:hover { background: var(--paper-dark); transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--jade-green); color: white; border-color: var(--jade-green); }
+.btn.primary:hover { background: #3d7a6a; }
+.btn.danger { background: var(--accent-red); color: white; border-color: var(--accent-red); }
+.btn.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.btn.small { font-size: 0.75rem; padding: 0.3rem 0.6rem; }
+.btn.active { background: var(--accent-gold); border-color: var(--accent-gold); color: white; }
+
+/* 日志 */
+.log-content {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px dashed rgba(0,0,0,0.1);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.log-entry.combat { color: var(--accent-red); }
+.log-entry.system { color: var(--sky-blue); }
+.log-entry.reward { color: var(--accent-gold); }
+.log-entry.heal { color: var(--jade-green); }
+
+/* 对话框 */
+.dialog-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.dialog-box {
+  background: var(--paper-cream);
+  border: 3px solid var(--ink-gray);
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 5px 5px 0 var(--ink-gray);
+}
+
+.dialog-header {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.4rem;
+  padding: 0.8rem 1rem;
+  background: var(--paper-dark);
+  border-bottom: 2px solid var(--ink-gray);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dialog-content {
+  padding: 1.2rem;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.dialog-actions {
+  padding: 1rem;
+  border-top: 1px solid var(--ink-gray);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dialog-choice {
+  padding: 0.6rem 1rem;
+  background: var(--paper-dark);
+  border: 1px solid var(--ink-gray);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.dialog-choice:hover {
+  background: var(--jade-green);
+  color: white;
+  border-color: var(--jade-green);
+}
+
+/* 响应式 */
+@media (max-width: 1000px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
